@@ -3576,7 +3576,7 @@ $('paquet').onclick=()=>{$('cadeau').classList.add('ouvert');$('ch').innerHTML=(
 $('cg').onclick=()=>{cache('cadeau');document.querySelectorAll('.flocon').forEach(f=>f.remove());const a=new Date().getFullYear();
   if(occasion==='anniv')M.anniv=a;else M.cadeau=a;save();lance(occasion==='anniv'?'Jour de fête':'Noël')};
 function surprise(){const d=new Date(),a=d.getFullYear(),dec=d.getMonth()===11,j=d.getDate();
-  surprise();else if(dec&&j<8&&M.anniv!==a)cadeau('anniv');else if(dec&&j>23&&j<27&&M.cadeau!==a&&M.cadeau!==1)cadeau()}
+  if(!M.cadeau)cadeau();else if(dec&&j<8&&M.anniv!==a)cadeau('anniv');else if(dec&&j>23&&j<27&&M.cadeau!==a&&M.cadeau!==1)cadeau()}
 $('mcad').onclick=()=>{cache('menu');const d=new Date();cadeau(d.getMonth()===11&&d.getDate()<8?'anniv':'noel')};
 // Défi du jour
 $('vd').onclick=()=>{const a=Object.keys(G.aide).length,t=`Grille du jour des fléchés de Jean-François : finie en ${duree(G.t)}${a?` avec ${a} lettre${a>1?'s':''} d’aide`:' sans aucune aide'}. Qui dit mieux ?`,u=location.origin==='null'||cadre?'':' '+location.href.split('#')[0];
@@ -3631,7 +3631,7 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||!G||document.q
   if(/^[a-z]$/i.test(e.key))tape(e.key.toUpperCase());else if(e.key==='Backspace')efface();else if(e.key==='Tab'&&document.activeElement===document.body){e.preventDefault();motSuivant()}});
 setInterval(()=>{if(G&&!G.fini&&!document.hidden){G.t=(G.t||0)+5;if(G.t%30===0)save()}},5000);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(taille,120)});
-reglages();clavier();ouvre();if(!M.cadeau)cadeau();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(taille);
+reglages();clavier();ouvre();surprise();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(taille);
 }
 </script>
 </body>
